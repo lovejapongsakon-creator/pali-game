@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&amp;family=Sarabun:wght@400;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="preload" as="image" href="img/hero.webp?v=202611261811">
+<link rel="preload" as="image" href="img/hero.webp?v=202612021434">
 <style>/* หอไตรนามศัพท์ รุ่น 6 — ระบบหน้าตาชุดเดียวทั้งเกม
  * สี: ฟ้า (หลัก) · ชมพู (ปุ่มเล่น) · เหลือง (ดาว รางวัล)  ตัวอักษร: Mitr หัวข้อ · Sarabun เนื้อหา
  * ทุกหน้าของนักเรียนกว้างไม่เกิน 560px อยู่กลางจอ (มือถือเต็มจอ คอมพิวเตอร์ไม่กางเกิน) */
@@ -159,9 +159,45 @@ body.on-login{background:var(--lg-base)}
 .lgx-card{width:100%;max-width:420px;padding:18px 18px 20px;border-radius:26px;background:var(--lg-card);border:1.5px solid var(--lg-cardline);
   box-shadow:0 18px 40px var(--lg-cardsh),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:lgxUp .9s .7s both}
 .lgx-lab{display:flex;align-items:center;justify-content:center;gap:6px;font-size:var(--fs-s);font-weight:500;color:var(--lg-sub);margin-bottom:8px}
-.lgx .id-input{background:var(--lg-in);border-color:var(--lg-cardline);color:var(--lg-inc)}
-.lgx .id-input::placeholder{color:var(--lg-inph)}
-.lgx .id-input:focus{border-color:var(--lg-acc);box-shadow:0 0 0 4px rgba(244,194,78,.22)}
+/* เจดีย์วัดธรรมมงคล (พระวิริยะมงคลมหาเจดีย์ ศรีรัตนโกสินทร์) */
+:root{--cd-cream:#F9E9B8;--cd-cream2:#E8CD86;--cd-red1:#E85A2C;--cd-red2:#C8391A;--cd-wh2:#DCE2EA;--cd-win:#1F2430;--cd-glow:none}
+:root[data-tod=eve]{--cd-cream:#E9C98C;--cd-cream2:#C9A462;--cd-red1:#C8461F;--cd-red2:#9E2D14;--cd-wh2:#C9CCE0;--cd-win:#FFD36B;--cd-glow:drop-shadow(0 0 3px #FFB840)}
+.lgx-scene.cd{width:min(100%,400px);margin:12px 0 -4px}
+.cd .cd-edge{stroke:rgba(120,90,40,.35);stroke-width:.6}
+.cd .cd-silver{fill:#C9CED8;stroke:#8E96A6;stroke-width:.5}
+.cd .cd-whiteL{fill:#FBFCFE;stroke:rgba(120,130,150,.45);stroke-width:.5}
+.cd .cd-gem{fill:#F2B320;stroke:#B07A10;stroke-width:.5}
+.cd .cd-dots rect{fill:#2A2E3A}
+.cd .cd-side{fill:var(--cd-cream2);stroke:rgba(120,90,40,.35);stroke-width:.6}
+.cd .cd-win rect{fill:var(--cd-win);filter:var(--cd-glow)}
+.cd .cd-cream{fill:var(--cd-cream)}
+.cd .cd-relief{fill:none;stroke:rgba(255,190,150,.75);stroke-width:1;stroke-linecap:round}
+.cd .cd-relief path:not(:first-of-type){fill:rgba(255,170,130,.55);stroke:none}
+.cd .cd-goldE{stroke:#C9861A;stroke-width:.6}
+.cd .cd-goldS{fill:#D9951A}
+.cd .cd-gold{fill:#F4B526;stroke:#B9741A;stroke-width:.8;stroke-linejoin:round}
+.cd .cd-gold2{fill:#FFD45C;stroke:#C98A1E;stroke-width:.6}
+.cd .cd-red{fill:#C8391A}
+.cd .cd-trim{fill:none;stroke:#C98A1E;stroke-width:1.4;stroke-linecap:round}
+.cd .cd-white{fill:#FBFCFE;stroke:rgba(120,130,150,.35);stroke-width:.6}
+.cd .cd-whiteD{fill:#DDE3EC}
+.cd .cd-teal{fill:#7FB8A8}
+.cd .cd-col rect{fill:#E4E8EF}
+.cd .cd-door{fill:#3A3F4C}
+.cd .cd-wheel{fill:none;stroke:#C5CCD8;stroke-width:1}
+.cd .cd-orange{fill:#E2672A}
+.cd .cd-sign{fill:#9E3A12}
+.cd .cd-stair{fill:#E6EAF0}
+.cd .cd-ground{fill:var(--lg-tree);opacity:.55}
+.cd .cd-spark path{fill:#FFF6C8;opacity:0;animation:cdSpark 3.2s var(--d) ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes cdSpark{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+:root[data-tod=eve] .cd .cd-door{fill:#FFC85A}
+:root[data-tod=eve] .cd .cd-dots rect{fill:#FFD36B}
+/* ช่องรหัส: พื้นขาวทึบ ตัวเลขเข้มหนา เห็นชัดทุกช่วงเวลา */
+.lgx .id-input{background:#FFFFFF;border:2.5px solid #E2C27A;color:#1A1208;font-weight:700;-webkit-text-fill-color:#1A1208;opacity:1;box-shadow:inset 0 2px 6px rgba(60,40,0,.08)}
+.lgx .id-input::placeholder{color:#A99A80;-webkit-text-fill-color:#A99A80;font-weight:400}
+.lgx .id-input:focus{border-color:#E0962A;background:#FFFFFF;box-shadow:0 0 0 4px rgba(244,194,78,.35)}
+.lgx .id-input.masked{letter-spacing:6px}
 .lgx-card.bad .id-input{border-color:#E06666;animation:shake .4s}
 .lgx .lg-err{color:var(--lg-err);font-weight:500}
 .lgx-go{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:54px;margin-top:14px;border:0;border-radius:18px;font:500 19px/1.2 var(--fh);color:#3B1D05;
@@ -216,16 +252,35 @@ body.on-login{background:var(--lg-base)}
 .hm-hi{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.45);line-height:1.15;min-width:0}
 .hm-hi small{display:block;font:500 14px var(--fh);opacity:.95}
 .hm-hi b{display:block;font:600 clamp(26px,7.6vw,32px)/1.2 var(--fh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hm-chips{position:absolute;left:14px;bottom:66px;right:40%;z-index:3;display:flex;flex-wrap:wrap;gap:6px}
+.hm-chips{position:absolute;left:14px;bottom:44px;right:40%;z-index:3;display:flex;flex-wrap:wrap;gap:6px}
 .hc{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;border:0;background:rgba(255,255,255,.94);font:500 13.5px/1.2 var(--fh);color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.15);white-space:nowrap}
-.hc.rk svg{color:var(--gold)}.hc.cert svg{color:var(--pink)}
-.hc.cert{cursor:pointer}.hc.cert:active{transform:scale(.95)}
-.hc.fire svg{filter:grayscale(1);opacity:.55}.hc.fire.on svg{filter:none;opacity:1}
-.hc.fire.lit svg{animation:flick 1.1s ease-in-out infinite;transform-origin:50% 90%}
-@keyframes flick{50%{transform:scale(1.15,1.22) rotate(-4deg)}}
-.hm-rk{position:absolute;left:14px;right:40%;bottom:32px;z-index:3;color:#fff;font-size:12.5px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.hm-rk i{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.35);margin-top:3px;overflow:hidden}
-.hm-rk i::after{content:'';display:block;height:100%;width:var(--w);border-radius:9px;background:linear-gradient(90deg,#FFE08A,#F2B33D);animation:grow 1.2s ease-out}
+.hc.cert svg{color:var(--pink)}
+.hc.cert{cursor:pointer;font-size:12.5px;padding:4px 10px}.hc.cert:active{transform:scale(.95)}
+button.star-total{border:0;cursor:pointer;font-size:16px}button.star-total:active{transform:scale(.95)}
+/* ดาว = เงินในเกม: ป๊อปอัปได้ดาว · ซื้อชีวิต · อธิบายดาว · บัตรผ่านด่าน ๑ */
+.star-get{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 8px;color:var(--gold)}
+.star-get svg{animation:pop .5s ease backwards;filter:drop-shadow(0 4px 8px rgba(200,140,0,.35))}
+.star-get b{font:600 22px var(--fh);color:var(--gold-d)}.star-get small{color:var(--muted);font-size:13px}
+.star-get.old{flex-direction:row;justify-content:center;gap:6px}
+.big-stars.one{margin:0}
+.star-how p{display:flex;gap:8px;align-items:flex-start;margin:8px 0;text-align:left;line-height:1.5}.star-how p svg{flex:none;margin-top:3px;color:var(--gold)}
+.star-how p:nth-child(2) svg{color:var(--pink)}
+.lives i.buy{color:#F2A93B}
+.life-pic{position:relative;display:flex;justify-content:center;padding:6px 0}
+.life-pic .lp-heart{color:var(--pink);display:inline-flex;animation:beat 1s ease-in-out infinite}
+.life-pic .lp-star{position:absolute;left:calc(50% + 18px);top:0;color:var(--gold);display:inline-flex;animation:pop .5s .2s backwards}
+@keyframes beat{50%{transform:scale(1.12)}}
+.life-bal{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0 2px;padding:9px 12px;border-radius:14px;background:#FFF6DC;color:#7A4E00;font-size:15px}
+.life-bal svg{color:var(--gold)}.life-bal b{font:600 18px var(--fh)}
+.m-s1card .s1c{border-radius:18px;padding:14px 14px 12px;background:linear-gradient(160deg,#FFF8E4,#FFE7A8);border:2px solid #E9B949;text-align:center;color:#3B2A06}
+.s1c-top{display:inline-flex;align-items:center;gap:5px;font:500 13px var(--fh);color:#9A6A00}
+.s1c-pic{display:flex;justify-content:center;margin:2px 0}.s1c-pic img{height:110px!important;width:auto!important;max-width:none}
+.s1c h2{margin:2px 0 8px;font:600 22px var(--fh);color:#8A4B00}
+.s1c dl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin:0;text-align:left;background:rgba(255,255,255,.7);border-radius:12px;padding:10px 12px;font-size:15px}
+.s1c dt{color:#9A6A00;font-weight:600;white-space:nowrap}.s1c dd{margin:0;line-height:1.45}.s1c dd svg{color:var(--gold);vertical-align:-2px}
+.s1c-msg{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font:500 15px/1.45 var(--fh);color:#06A445}
+.s1c-msg svg{flex:none}
+@media (prefers-reduced-motion:reduce){.life-pic *,.star-get svg{animation:none!important}}
 .hh-nen{right:0;bottom:-8px}.hh-nen img{height:140px;width:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
 @keyframes bubSide{from{opacity:0;transform:translateX(8px) scale(.9)}}
 .hh-nen .bub{left:auto;right:28%;bottom:calc(100% - 4px);transform:none;animation:bubSide .25s ease}
@@ -267,7 +322,7 @@ body.on-login{background:var(--lg-base)}
 .tw-fog .f1{left:4%;top:14px}.tw-fog .f2{right:6%;top:6px;animation-duration:12s;animation-delay:-4s}.tw-fog .f3{left:38%;bottom:4px;opacity:.75;animation-delay:-7s}
 .fg-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 18px;border-radius:18px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 20px rgba(20,20,60,.22);text-align:center;color:var(--ink)}
 .fg-box svg{color:var(--ink3)}.fg-box b{font:500 15.5px var(--fh)}.fg-box small{font-size:12.5px;color:var(--ink2)}
-@media (prefers-reduced-motion:reduce){.hm-orb,.hm-prov::after,.hq-btn,.hq-ring,.tw-fog .fg,.hc.fire svg{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.hm-orb,.hm-prov::after,.hq-btn,.hq-ring,.tw-fog .fg{animation:none!important}}
 
 /* ---------- แผนที่ไต่หอไตร: ล่างกลางวัน → กลางตะวันตก → ยอดยามค่ำ ---------- */
 .tower{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--sh);
@@ -532,6 +587,23 @@ body.on-login{background:var(--lg-base)}
 .pc{padding:10px 14px;border-radius:14px;border:2px solid #E3EAF2;background:#fff;font-size:17px;box-shadow:0 4px 0 #DCE4EE;animation:optIn .3s ease backwards;animation-delay:var(--d,0ms)}
 .line .pc{background:color-mix(in srgb,var(--gc) 10%,#fff);border-color:color-mix(in srgb,var(--gc) 35%,#fff);animation:okPop .25s ease}
 .pc.used{visibility:hidden}
+@keyframes flick{50%{transform:scale(1.15,1.22) rotate(-4deg)}}
+/* จุดเทียนเรียงแถว (แปลมคธเป็นไทย): เทียนหนึ่งเล่มต่อหนึ่งคำแปล */
+.candles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 8px;margin:4px 0 6px}
+.cdl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:64px;max-width:46%;min-height:96px;padding:22px 6px 18px;border:0;border-radius:12px 12px 8px 8px;
+  background:linear-gradient(180deg,#fff 0,#F3F6FA 100%);box-shadow:inset 0 -6px 0 #E2E8F0,0 3px 8px rgba(30,40,60,.08);animation:optIn .3s ease backwards;animation-delay:var(--d,0ms);cursor:pointer}
+.cdl .cf{position:absolute;top:5px;left:50%;width:12px;height:16px;margin-left:-6px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#D5DEE8;transition:background .2s}
+.cdl .cw{font:500 16px/1.3 var(--fh);color:var(--ink);min-height:21px}
+.cdl .cn{position:absolute;bottom:3px;left:0;right:0;font-style:normal;font-size:11px;color:#9AA7B6}
+.cdl.next{box-shadow:inset 0 -6px 0 #E2E8F0,0 0 0 3px color-mix(in srgb,var(--gc) 45%,#fff)}
+.cdl.lit{background:linear-gradient(180deg,#FFF6D8,#FFEBB0);box-shadow:inset 0 -6px 0 #F2C95C,0 4px 12px rgba(230,160,40,.25)}
+.cdl.lit .cf{background:radial-gradient(circle at 50% 70%,#FFF3B0,#FFA94D 60%,#E2683C);box-shadow:0 0 12px 3px rgba(255,170,80,.6);animation:flick .3s ease-in-out infinite alternate}
+.cdl.ok{background:linear-gradient(180deg,#E9FBEF,#C9F1D6);box-shadow:inset 0 -6px 0 #6CCB8E}
+.cdl.bad{background:linear-gradient(180deg,#FFF0F0,#FFD5D5);box-shadow:inset 0 -6px 0 #EE8A8A}
+.cnd-tip{margin:0 0 8px}
+.grid-t.nov td.v{text-align:center}
+.grid-t .nw{white-space:nowrap;display:inline-block}
+@media (prefers-reduced-motion:reduce){.cdl .cf{animation:none!important}}
 /* จับผิดเอไอ */
 .ai-say{display:flex;gap:10px;align-items:flex-end;justify-content:center;margin-top:12px}
 .ai-say .bot{flex:none;width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(150deg,#6FD3DE,#1E9AA8);box-shadow:0 4px 0 #157581;animation:float 2.4s ease-in-out infinite}
@@ -741,7 +813,7 @@ const API_URL = (() => {
   } catch (e) { }
   return API_DEFAULT;
 })();
-const VER = '202611261811';   // เลขรุ่น ใส่ตอนสร้างไฟล์ ใช้บังคับให้เครื่องนักเรียนโหลดภาพใหม่
+const VER = '202612021434';   // เลขรุ่น ใส่ตอนสร้างไฟล์ ใช้บังคับให้เครื่องนักเรียนโหลดภาพใหม่
 const CFG = { rpcTimeout: 30000, testTick: 1000 };
 
 /* แจ้งเมื่อสคริปต์พังระหว่างเปิด (นักเรียนแคปหน้าจอส่งครูได้) */
@@ -837,6 +909,8 @@ async function flushSave() {
       if (!r || r.reason === 'BUSY') throw new Error('BUSY'); // ระบบยังยุ่ง: เก็บไว้ส่งรอบหน้า ไม่ทิ้งผล
       if (!r.ok && r.reason === 'SAVE_ERROR' && (ev.tries = (ev.tries || 0) + 1) < 4) { store('q', SAVEQ.q); throw new Error('RETRY'); }
       if (r.us && r.u) APP.state.u[String(r.u)] = r.us;   // ซิงก์สถานะจริงจากเซิร์ฟเวอร์เสมอ (ผ่านหรือถูกปฏิเสธ)
+      // ดาวที่ใช้ซื้อชีวิต: ยึดค่าจากเซิร์ฟเวอร์ + ที่ซื้อในรอบที่ยังรอส่ง
+      if (typeof r.spent === 'number' && APP.state) APP.state.spent = r.spent + SAVEQ.q.slice(1).reduce((s, e) => s + (e.sid === APP.sid && e.ev && e.ev.life || 0) * 50, 0);
       SAVEQ.q.shift(); store('q', SAVEQ.q);
       if (!r.ok) saveRejected(ev.ev, r);
     }
@@ -993,7 +1067,8 @@ const UIP = {
   sword: '<path d="M14 4h6v6L9 21l-6-6z"/><path d="M5 13l6 6"/>',
   grid: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>',
   text: '<path d="M5 6h14M5 12h14M5 18h9"/>',
-  mix: '<path d="M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3"/>'
+  mix: '<path d="M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3"/>',
+  camera: '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.5-2.2h5.6L16.3 7h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.4"/>'
 };
 function ui(name, size, cls) {
   return `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" width="${size || 18}" height="${size || 18}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UIP[name] || ''}</svg>`;
@@ -1078,10 +1153,10 @@ const GAME_INFO = {
   q: { name: 'ตอบคำถาม', how: 'เลือกคำตอบที่ถูกตามหนังสือ', ic: 'book' },
   sort: { name: 'กวาดลานวัด', how: 'ส่งใบลานลงตะกร้าให้ถูกกลุ่ม', ic: 'leaf' },
   match: { name: 'จับคู่ศัพท์', how: 'แตะคำบาลี แล้วแตะคำแปลที่คู่กัน', ic: 'link' },
-  pair: { name: 'เทียบลิงค์', how: 'หารูปศัพท์เดียวกันในอีกลิงค์หนึ่ง', ic: 'layers' },
-  bell: { name: 'ตีระฆังวิภัตติ', how: 'ตีระฆังวิภัตติให้ตรงกับคำที่เห็น', ic: 'bell' },
+  pair: { name: 'เทียบลิงค์', how: 'เติมรูปศัพท์ต่างลิงค์ที่หายไปในตาราง', ic: 'layers' },
+  bell: { name: 'ตีระฆังวิภัตติ', how: 'เติมชื่อวิภัตติให้ตรงกับรูปศัพท์ในตาราง', ic: 'bell' },
   table: { name: 'ตู้คัมภีร์', how: 'เติมช่องที่หายไปในตารางแจก', ic: 'grid' },
-  order: { name: 'จุดเทียนเรียงแถว', how: 'แตะรูปศัพท์เรียงตามลำดับวิภัตติ', ic: 'candle' },
+  order: { name: 'จุดเทียนเรียงแถว', how: 'แปลมคธเป็นไทย แตะบัตรคำแปลเรียงลงเทียนทีละเล่ม', ic: 'candle' },
   build: { name: 'เรียงคำแปล', how: 'เรียงบัตรคำเป็นคำแปลโดยพยัญชนะ', ic: 'text' },
   vocab: { name: 'คลังศัพท์', how: 'เลือกคำแปลให้ตรงกับคำบาลี', ic: 'book' },
   mem: { name: 'หอความจำ', how: 'จำชุดคำพร้อมความหมายครู่เดียว แล้วตอบจากความจำ', ic: 'brain' },
@@ -1470,6 +1545,136 @@ function genOrder(u, n) {
   }
   return out;
 }
+/** จุดเทียนเรียงแถว (แบบใหม่): แปลมคธเป็นไทย — ประโยคบาลีจากแท็บประโยคของหน่วยนี้ เรียงบัตรคำแปลลงเทียนทีละเล่ม
+ *  บัตรคำแปลสลับที่ + ตัวลวง ๒ ใบ (คำแปลจากประโยคอื่นในหนังสือ) · หน่วยที่ไม่มีประโยค ใช้เกมจุดเทียนแบบเดิม (เรียงรูปตามวิภัตติ) */
+function genOrderSent(u, n) {
+  const S = (PK(u).sent || []).filter((s) => s.th && s.th.length >= 2);
+  if (!S.length) return genOrder(u, n);
+  const pool = uniq(
+    openUnits()
+      .filter((x) => x <= u)
+      .concat([u])
+      .flatMap((x) => ((PK(x) || {}).sent || []).flatMap((s) => s.th || [])),
+  );
+  const out = shuffle(S.map((s, i) => ({ s, i })))
+    .slice(0, n)
+    .map(({ s, i }) => {
+      let extra = shuffle(pool.filter((p) => !s.th.includes(p))).slice(0, 2);
+      if (extra.length < 2) extra = extra.concat(shuffle(PK(u).vocab.map((v) => v[1]).filter((p) => p && p.length <= 16 && !s.th.includes(p) && !extra.includes(p))).slice(0, 2 - extra.length));
+      return { t: "order", sent: true, u, key: "os:" + u + ":" + i, pali: s.pali, pieces: s.th, extra };
+    });
+  return out.length < n && declTables(u).length ? out.concat(genOrder(u, n - out.length)) : out;
+}
+/** ตีระฆังวิภัตติ (แบบตาราง): ตารางแจกที่สลับแถว ซ่อนชื่อวิภัตติไว้ ๓–๔ แถว ให้นำบัตรชื่อวิภัตติมาเติมให้ตรงกับรูปศัพท์ */
+function genBellGrid(u, n) {
+  const T = shuffle(gridTables(u).filter((t) => t.rows.some((r) => VIB.includes(r[0])))),
+    out = [];
+  if (!T.length) return genBell(u, n);
+  let need = n,
+    g = 0;
+  while (need > 0 && g++ < 24) {
+    const t = T[(g - 1) % T.length],
+      cols = t.heads.length,
+      rows = shuffle(t.rows.filter((r) => VIB.includes(r[0]) && r.slice(1, cols + 1).some((x) => x)));
+    const sig = (r) => r.slice(1, cols + 1).join("|");
+    const okRows = rows.map((r, i) => ({ r, i })).filter(({ r }) => rows.filter((x) => sig(x) === sig(r)).length === 1);
+    const k = Math.min(need, 4),
+      pickR = shuffle(okRows).slice(0, k);
+    if (pickR.length < 2) continue;
+    const blanks = pickR.map(({ r, i }) => ({ r: i, j: 0, s: r[0], lab: (r[1] || r[2] || "").split(/\s+/)[0] }));
+    const decoy = shuffle(VIB.filter((v) => !blanks.some((b) => b.s === v))).slice(0, 2);
+    out.push({
+      t: "grid",
+      u,
+      kind: "ตีระฆังวิภัตติ",
+      noV: true,
+      key: "gb:" + u + ":" + t.word + ":" + blanks.map((b) => b.s).join(""),
+      word: t.word,
+      th: t.th,
+      sub: t.sub,
+      prompt: `ตีระฆังวิภัตติ: เติมชื่อ<b>วิภัตติ</b>ให้ตรงกับรูปศัพท์ของ <span class="pali">${esc(t.word)}</span>${t.th ? " (" + esc(t.th) + ")" : ""} (แถวสลับที่กัน)`,
+      hint: "ดูท้ายศัพท์ทั้งเอกวจนะและพหุวจนะ แล้วนึกตารางแจกเรียงจากปฐมาถึงอาลปนะ",
+      heads: ["วิภัตติ"].concat(t.heads),
+      rows: rows.map((r) => [""].concat([r[0]], r.slice(1, cols + 1))),
+      blanks: blanks.sort((a, b) => a.r - b.r),
+      chips: shuffle(blanks.map((b) => b.s).concat(decoy)),
+      keys: blanks.map((b) => (t.decl ? `t:${u}:${t.word}:${VIB.indexOf(b.s)}:0` : "")),
+    });
+    need -= blanks.length;
+  }
+  return out;
+}
+/** เทียบลิงค์ (แบบตาราง): ตารางศัพท์คู่ต่างลิงค์ในหนังสือ ซ่อนรูปศัพท์ไว้ ๓–๔ ช่อง ให้นำบัตรรูปศัพท์มาเติม */
+function genPairGrid(u, n) {
+  const parse = (s) =>
+    String(s || "")
+      .split("|")
+      .map((p) => {
+        const k = p.indexOf(":");
+        return k > 0 ? [p.slice(0, k).trim(), p.slice(k + 1).trim()] : null;
+      })
+      .filter((x) => x && x[1]);
+  // ศัพท์เดียวกันที่มีหลายรูปในลิงค์เดียวกัน (เช่น ภวํ → โภตี, ภวนฺตี) รวมเป็นช่องเดียว ไม่ให้คำตอบสลับช่องกันได้
+  const pairsOf = (uu) => {
+    const m = new Map();
+    ((PK(uu) || {}).vocab || []).filter((x) => x[4]).forEach((r) =>
+      parse(r[4]).forEach(([g, f]) => {
+        const k = r[0] + "|" + g;
+        if (m.has(k)) m.get(k).f += " " + f;
+        else m.set(k, { base: r[0], th: r[1].replace(/\s*\(.*?\)\s*/g, " ").trim() || r[1], g, f });
+      }),
+    );
+    return [...m.values()];
+  };
+  const all = pairsOf(u);
+  if (all.length < 3) return genPair(u, n);
+  const others = uniq(
+    openUnits()
+      .filter((x) => x <= u)
+      .flatMap((x) => pairsOf(x).flatMap((p) => [p.f, p.base])),
+  );
+  const out = [];
+  let need = n,
+    g = 0;
+  while (need > 0 && g++ < 24) {
+    const R = shuffle(all).slice(0, 5);
+    const cells = [];
+    R.forEach((p, i) => {
+      cells.push({ r: i, j: 2, s: p.f, lab: `${p.base} → ${p.g}`, key: "p:" + p.base + ":" + p.g });
+      cells.push({ r: i, j: 0, s: p.base, lab: `ศัพท์เดิมของ ${p.f}`, key: "p:" + p.base + ":r" });
+    });
+    const shownAll = cells.map((c) => c.s),
+      uniqCell = (c) => shownAll.filter((s) => s === c.s).length === 1;
+    const blanks = [];
+    shuffle(cells.filter((c) => c.j === 2 && uniqCell(c)))
+      .concat(shuffle(cells.filter((c) => c.j === 0 && uniqCell(c))))
+      .forEach((c) => {
+        if (blanks.length < Math.min(need, 4) && !blanks.some((b) => b.r === c.r)) blanks.push(c);
+      });
+    if (blanks.length < 2) continue;
+    const shown = new Set(cells.filter((c) => !blanks.includes(c)).map((c) => c.s));
+    let decoy = shuffle(others.filter((s) => !shown.has(s) && !blanks.some((b) => b.s === s))).slice(0, 2);
+    if (decoy.length < 2) decoy = decoy.concat(shuffle(blanks.flatMap((b) => misspell(b.s))).filter((s) => !blanks.some((b) => b.s === s))).slice(0, 2);
+    out.push({
+      t: "grid",
+      u,
+      kind: "เทียบลิงค์",
+      noV: true,
+      key: "gp:" + u + ":" + blanks.map((b) => b.key).join(""),
+      word: "ศัพท์คู่ต่างลิงค์",
+      th: "",
+      prompt: "เทียบลิงค์: เติมรูปศัพท์ที่หายไปในตารางศัพท์ต่างลิงค์ให้ครบ",
+      hint: "ศัพท์เดียวกัน เมื่อเปลี่ยนลิงค์ การันต์ก็เปลี่ยน เช่น อ การันต์ในปุงลิงค์ เป็น อา การันต์ในอิตถีลิงค์",
+      heads: ["ศัพท์เดิม", "เปลี่ยนเป็น", "รูปต่างลิงค์"],
+      rows: R.map((p) => ["", p.base, p.g, p.f]),
+      blanks: blanks.sort((a, b) => a.r - b.r || a.j - b.j),
+      chips: shuffle(blanks.map((b) => b.s).concat(decoy)),
+      keys: blanks.map((b) => b.key),
+    });
+    need -= blanks.length;
+  }
+  return out.length ? out : genPair(u, n);
+}
 function genBuild(u, n) {
   const S = PK(u).sent;
   if (!S.length) return [];
@@ -1697,10 +1902,10 @@ const STEP_PLAN = {
 const RAW_GEN = {
   sort: (u, n) => genSort(u, n),
   match: (u, n) => genMatch(u, n),
-  pair: (u, n) => genPair(u, n),
-  bell: (u, n) => genBell(u, n),
+  pair: (u, n) => genPairGrid(u, n),
+  bell: (u, n) => genBellGrid(u, n),
   table: (u, n) => genTable(u, n),
-  order: (u, n) => genOrder(u, n),
+  order: (u, n) => genOrderSent(u, n),
   build: (u, n) => genBuild(u, n),
   vocab: (u, n) => genVocabMeaning(u, n),
   mem: (u, n) => genMem(u, n),
@@ -2223,10 +2428,13 @@ function currentUnit() {
   const open = APP.units.filter(x => x.status === 'open' || x.status === 'late'), pend = open.find(x => !floorState(x).d2);
   return pend ? pend.u : open.length ? open[open.length - 1].u : null;
 }
-/** ดาวของด่านย่อย: ไม่ผิดเลย ๓ ดวง · ผิด ๑ ข้อ ๒ ดวง · ผ่านเกณฑ์ ๑ ดวง */
-const starsOf = (c, n) => c >= n ? 3 : c >= n - 1 && c >= needOf(n) ? 2 : c >= needOf(n) ? 1 : 0;
-function stepStars(us, k) { const r = us.s[k]; return r && r.p && r.n ? starsOf(Math.min(r.c, r.n), r.n) || 1 : 0; }
+/** ดาว = เงินในเกม: ด่านย่อยฝึก (ด่าน ๑/๒) ที่เคยเล่นได้เต็ม (ไม่ผิดเลย) ได้ ๑ ดวง ครั้งแรกเท่านั้น · ใช้ซื้อชีวิต ๕๐ ดวง */
+const LIFE_COST = 50;
+function stepStars(us, k) { const r = us.s[k]; return r && r.n && r.c >= r.n ? 1 : 0; }
 const unitStars = u => { const us = uStateOf(u); return S1.concat(S2).reduce((s, k) => s + stepStars(us, k), 0); };
+/** ดาวที่ได้ทั้งหมด (ทุกชั้น) · ดาวคงเหลือ = ได้ − ที่ใช้ซื้อชีวิตไปแล้ว (ค่าเดียวกับที่เซิร์ฟเวอร์คิด) */
+const starsEarned = () => Object.values(APP.state.u || {}).reduce((s, us) => s + S1.concat(S2).reduce((a, k) => a + (us && us.s ? stepStars(us, k) : 0), 0), 0);
+const starBal = () => Math.max(0, starsEarned() - (APP.state.spent || 0));
 const exState = set => { const k = set === 'FIN' ? 'fin' : 'mid'; return APP.state[k] && APP.state[k].att && APP.state[k].att.length ? APP.state[k] : null; };
 /** ชื่อด่านย่อยที่นักเรียนเห็น (ชื่อเกมจริงของหน่วยนั้น) */
 function titleOf(u, k) { if (k === 't5') return 'บอส' + bossOf(u).name; return stepTitle(u, k); }
@@ -2266,33 +2474,94 @@ function applyTod() {
 }
 applyTod(); setInterval(applyTod, 60000);
 /** ตำแหน่งดวงอาทิตย์/ดวงจันทร์ในฉากหอไตรตามช่วงเวลา */
-const ORB_AT = { morning: [84, 62, 20], late: [292, 30, 18], noon: [226, 22, 19], eve: [292, 34, 17] };
+const ORB_AT = { morning: [62, 78, 18], late: [300, 40, 17], noon: [270, 30, 18], eve: [300, 44, 15] };
 
-/* ---------- หน้าแรก: หอไตรกลางสระ · ฉากเปลี่ยนตามช่วงเวลา · อักษรทองลอยขึ้น · กรอบเข้าเล่น ---------- */
-/** ภาพหอไตรกลางสระ วาดด้วย SVG (ใช้ซ้ำเป็นเงาสะท้อนในน้ำ) */
+/* ---------- หน้าแรก: พระวิริยะมงคลมหาเจดีย์ ศรีรัตนโกสินทร์ (วัดธรรมมงคล) · ฉากเปลี่ยนตามช่วงเวลา ---------- */
+/** ภาพเจดีย์วัดธรรมมงคล วาดด้วย SVG: ปลียอดเงิน · องค์ระฆังขาวลายเพชรทอง · ตัวอาคารสอบสีครีม แผ่นแดงลายนูนต้นโพธิ์ · ด้านข้างหน้าต่างดำ
+ *  · ฐานทอง · หน้าวิหารหลังคาทองซ้อนชั้น · ศาลามุม · กำแพงขาวลายธรรมจักร ประตูส้ม "นครธรรม" */
 function hotraiSVG() {
   const o = ORB_AT[applyTod()];
-  const hall = `<g id="lgx-hall">
-    <g class="lgx-tree"><path d="M18 150c-6-22 4-40 20-44 4-14 22-18 30-6 14-2 22 12 18 24 10 8 6 26-6 26z"/><path d="M276 150c-4-18 6-32 20-34 6-12 22-12 28 0 14 2 18 18 12 28 6 4 4 6 0 6z"/></g>
-    <g class="lgx-stilt"><rect x="114" y="128" width="5" height="24"/><rect x="141" y="128" width="5" height="24"/><rect x="214" y="128" width="5" height="24"/><rect x="241" y="128" width="5" height="24"/><rect x="177.5" y="128" width="5" height="24"/></g>
-    <rect class="lgx-body" x="104" y="122" width="152" height="8" rx="2"/>
-    <rect class="lgx-body" x="122" y="88" width="116" height="34"/>
-    <g class="lgx-win"><rect x="134" y="95" width="18" height="22" rx="9"/><rect x="171" y="95" width="18" height="22" rx="9"/><rect x="208" y="95" width="18" height="22" rx="9"/></g>
-    <path class="lgx-body" d="M94 94 L266 94 L242 70 L118 70 Z"/>
-    <path class="lgx-gold" d="M94 94 q-6 -2 -8 -10 M266 94 q6 -2 8 -10"/>
-    <rect class="lgx-body" x="142" y="58" width="76" height="14"/>
-    <path class="lgx-body" d="M128 64 L232 64 L180 16 Z"/>
-    <path class="lgx-gold" d="M128 64 q-6 -2 -7 -10 M232 64 q6 -2 7 -10 M180 16 q-2 -10 6 -12 q2 4 -2 6"/>
-    <path class="lgx-gold" d="M152 64 L180 38 L208 64"/>
-  </g>`;
-  return `<svg class="lgx-scene" viewBox="0 0 360 210" aria-hidden="true" focusable="false">
-    <defs><linearGradient id="lgx-wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <mask id="lgx-wm"><rect x="0" y="152" width="360" height="58" fill="url(#lgx-wf)"/></mask></defs>
-    <circle class="lgx-halo" cx="180" cy="62" r="70"/><circle class="lgx-moon" cx="${o[0]}" cy="${o[1]}" r="${o[2]}"/>
-    ${hall}
-    <g mask="url(#lgx-wm)"><use href="#lgx-hall" transform="translate(0 304) scale(1 -1)"/></g>
-    <rect class="lgx-shore" x="0" y="151" width="360" height="2.5" rx="1"/>
-    <g class="lgx-rip"><path d="M60 170h40M150 176h60M250 168h36M110 188h44M220 192h50"/></g>
+  // ช่องหน้าต่างดำด้านข้าง (ผนังสอบเข้า แถวบนแคบกว่าแถวล่าง)
+  let win = '';
+  for (let r = 0; r < 9; r++) {
+    const y = 74 + r * 10.4, t = (y - 62) / 108, x0 = 205 + (222 - 205) * t, w = 8 + 6 * t;
+    for (let c = 0; c < 2; c++) win += `<rect x="${(x0 + 3 + c * (w / 2 + 1)).toFixed(1)}" y="${y.toFixed(1)}" width="${(w / 2 - 1.5).toFixed(1)}" height="7.2" rx=".6"/>`;
+  }
+  // แถวรูปนูนในแผ่นแดง (ภิกษุ/เทวดาเรียงแถว)
+  let relief = '';
+  [[104, 7], [116, 8], [128, 8], [140, 9], [152, 9]].forEach(([y, n], k) => {
+    const half = 15 + k * 2.6;
+    for (let i = 0; i < n; i++) {
+      const x = 180 - half + (i + .5) * (half * 2 / n); if (Math.abs(x - 180) < 3.2) continue;
+      relief += `<path d="M${x.toFixed(1)} ${y}c-1.6 0-2.2 1.6-2.2 3.4h4.4c0-1.8-.6-3.4-2.2-3.4zM${(x - .9).toFixed(1)} ${y - 1.4}a.9.9 0 1 0 1.8 0a.9.9 0 1 0-1.8 0"/>`;
+    }
+  });
+  // ศาลามุม (หลังคาทองซ้อน ๒ ชั้น บนฐานขาว)
+  const sala = (x, s) => `<g transform="translate(${x} 0) scale(${s} 1)">
+      <rect class="cd-white" x="-9" y="200" width="18" height="16"/><rect class="cd-teal" x="-6" y="204" width="12" height="5"/>
+      <path class="cd-gold" d="M-15 202 L15 202 L10 194 L-10 194Z"/><path class="cd-gold2" d="M-11 196 L11 196 L0 180Z"/>
+      <path class="cd-red" d="M-5 195 L5 195 L0 187Z"/><path class="cd-trim" d="M-15 202 q-3-1-4-5 M15 202 q3-1 4-5 M0 180 q-1-5 3-6"/></g>`;
+  // ธรรมจักรบนกำแพง
+  const wheel = x => `<g class="cd-wheel" transform="translate(${x} 232)"><circle r="4.2"/><path d="M-4.2 0h8.4M0-4.2v8.4M-3 -3l6 6M3 -3l-6 6"/></g>`;
+  // ประตูส้ม "นครธรรม"
+  const gate = x => `<g transform="translate(${x} 0)"><rect class="cd-orange" x="-11" y="216" width="22" height="34"/><path class="cd-orange" d="M-12 216h24v-4h-3v2h-3v-2h-3v2h-3v-2h-3v2h-3v-2h-3v2h-3z"/>
+      <rect class="cd-door" x="-7" y="231" width="14" height="19"/><rect class="cd-sign" x="-8" y="221" width="16" height="5" rx="1"/></g>`;
+  return `<svg class="lgx-scene cd" viewBox="0 0 360 262" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="cd-tw" x1="0" x2="1"><stop offset="0" stop-color="var(--cd-cream2)"/><stop offset=".55" stop-color="var(--cd-cream)"/><stop offset="1" stop-color="var(--cd-cream2)"/></linearGradient>
+      <linearGradient id="cd-rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cd-red1)"/><stop offset="1" stop-color="var(--cd-red2)"/></linearGradient>
+      <linearGradient id="cd-bell" x1="0" x2="1"><stop offset="0" stop-color="var(--cd-wh2)"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="var(--cd-wh2)"/></linearGradient>
+      <linearGradient id="cd-gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD54A"/><stop offset="1" stop-color="#E9A21C"/></linearGradient>
+    </defs>
+    <circle class="lgx-halo" cx="180" cy="70" r="80"/><circle class="lgx-moon" cx="${o[0]}" cy="${o[1]}" r="${o[2]}"/>
+    <g class="lgx-tree"><path d="M0 222c0-22 10-34 24-36 4-14 22-18 32-6 14-4 26 8 24 22 10 6 8 20 0 22z"/><path d="M276 222c-2-16 8-28 22-30 6-14 24-14 30-2 16 0 24 14 18 26 8 4 6 8 0 8z"/>
+      <path d="M28 226c-2-12 6-20 16-20 4-8 16-8 20 0 10 0 14 10 10 20z" opacity=".8"/><path d="M300 228c-2-12 6-20 16-20 4-8 16-8 20 0 10 2 14 12 8 22z" opacity=".8"/></g>
+    <!-- ปลียอด · ปล้องไฉน · องค์ระฆัง -->
+    <path class="cd-silver" d="M180 1 L182.2 12 L177.8 12Z"/>
+    <path class="cd-whiteL" d="M178 12h4l1.2 9h-6.4z"/>
+    ${[0, 1, 2, 3, 4, 5, 6].map(i => { const y = 21 + i * 3.1, w = 3.6 + i * 1.05; return `<ellipse class="cd-whiteL" cx="180" cy="${y.toFixed(1)}" rx="${w.toFixed(1)}" ry="1.7"/>`; }).join('')}
+    <rect class="cd-whiteL" x="174" y="42" width="12" height="4"/>
+    <path fill="url(#cd-bell)" class="cd-edge" d="M173 46 C171 52 166 55 163 59 L197 59 C194 55 189 52 187 46 Z"/>
+    <path fill="url(#cd-bell)" class="cd-edge" d="M161 59 C158 61 156 62 155.5 64 L204.5 64 C204 62 202 61 199 59 Z"/>
+    ${[[163, 52.5], [172, 50], [180, 49.6], [188, 50], [197, 52.5]].map(([x, y]) => `<path class="cd-gem" d="M${x} ${y - 3.2} l2 3.2 -2 3.2 -2 -3.2z"/>`).join('')}
+    ${[0, 1, 2].map(i => `<rect fill="url(#cd-bell)" class="cd-edge" x="${153 - i * 1.6}" y="${64 + i * 2.4}" width="${54 + i * 3.2}" height="2.6" rx="1.2"/>`).join('')}
+    <rect class="cd-whiteL" x="150" y="71" width="60" height="3.4"/>
+    <g class="cd-dots">${Array.from({ length: 9 }, (_, i) => `<rect x="${153 + i * 6.2}" y="71.6" width="2.6" height="2"/>`).join('')}</g>
+    <!-- ตัวอาคารสอบ: ผนังข้างขวา (หน้าต่างดำ) + ด้านหน้า (แผ่นแดง) -->
+    <path class="cd-side" d="M205 74 L222 74 L238 170 L222 170Z"/>
+    <g class="cd-win">${win}</g>
+    <path fill="url(#cd-tw)" class="cd-edge" d="M152 74 L208 74 L224 170 L136 170Z"/>
+    <rect class="cd-cream" x="149" y="74" width="62" height="5"/>
+    <g class="cd-dots">${[156, 161, 166, 194, 199, 204].map(x => `<rect x="${x}" y="80.6" width="2.6" height="2.6"/>`).join('')}</g>
+    <path fill="url(#cd-rd)" d="M161 86 L199 86 L211 168 L149 168Z"/>
+    <g class="cd-relief">
+      <circle cx="180" cy="94" r="6.4"/><circle cx="180" cy="94" r="3.4"/><path d="M180 100.4v66M180 108c-6 2-12 2-16 6M180 108c6 2 12 2 16 6M180 124c-8 2-16 3-20 8M180 124c8 2 16 3 20 8M180 140c-9 2-18 4-22 10M180 140c9 2 18 4 22 10"/>
+      ${relief}
+    </g>
+    <!-- ฐานทอง -->
+    <path fill="url(#cd-gd)" class="cd-goldE" d="M136 170 L224 170 L230 204 L130 204Z"/>
+    <path class="cd-goldS" d="M224 170 L238 170 L244 204 L230 204Z"/>
+    <g class="cd-dots">${[142, 150, 210, 218].map(x => `<rect x="${x}" y="178" width="3" height="4"/>`).join('')}</g>
+    <!-- ศาลามุม -->
+    ${sala(98, 1)}${sala(126, .82)}${sala(234, .82)}${sala(262, 1)}
+    <!-- หน้าวิหาร: หลังคาทองซ้อนชั้น หน้าบันลายทอง -->
+    <path class="cd-gold" d="M140 206 L220 206 L208 188 L152 188Z"/>
+    <path class="cd-gold" d="M150 196 L210 196 L180 150Z"/>
+    <path class="cd-red" d="M158 193 L202 193 L180 159Z"/>
+    <path class="cd-gold2" d="M164 191 L196 191 L180 166Z"/>
+    <path class="cd-trim" d="M140 206 q-5-1-6-7 M220 206 q5-1 6-7 M150 196 q-4-1-5-6 M210 196 q4-1 5-6 M180 150 q-1-7 4-8"/>
+    <rect class="cd-white" x="152" y="206" width="56" height="10"/>
+    <g class="cd-col">${[156, 166, 176, 184, 194, 204].map(x => `<rect x="${x - 1.2}" y="206" width="2.4" height="10"/>`).join('')}</g>
+    <rect class="cd-door" x="174" y="208" width="12" height="8"/>
+    <!-- กำแพงขาว ประตูส้ม ธรรมจักร -->
+    <rect class="cd-white cd-wall" x="52" y="216" width="256" height="34"/>
+    <rect class="cd-whiteD" x="52" y="216" width="256" height="3"/>
+    ${[70, 116, 160, 200, 244, 290].map(wheel).join('')}
+    ${gate(92)}${gate(268)}
+    <rect class="cd-stair" x="164" y="216" width="32" height="34"/>
+    ${[0, 1, 2, 3, 4, 5].map(i => `<rect class="cd-whiteD" x="164" y="${220 + i * 5}" width="32" height="1.2"/>`).join('')}
+    <rect class="cd-ground" x="0" y="250" width="360" height="12"/>
+    <g class="cd-spark">${[[168, 26], [195, 40], [160, 58], [204, 16], [150, 90], [214, 102]].map(([x, y], i) => `<path style="--d:${(i * .7).toFixed(1)}s" d="M${x} ${y - 4}l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>`).join('')}</g>
   </svg>`;
 }
 function renderLogin() {
@@ -2316,7 +2585,12 @@ function renderLogin() {
       <footer class="lgx-foot">โรงเรียนพระปริยัติธรรมวัดธรรมมงคล<br>แผนกสามัญศึกษา</footer>
     </div>`;
   const sid = $('#sid');
-  sid.addEventListener('input', () => { $('#lg-err').textContent = ''; $('#lg-card').classList.remove('bad'); });
+  // มีตัวอักษรที่ไม่ใช่ตัวเลข (รหัสครู เช่น T0406) → ซ่อนเป็นจุด นักเรียนที่ยืนดูอยู่จะไม่เห็นรหัส
+  const mask = () => { const m = /[^0-9]/.test(sid.value); if ((sid.type === 'password') !== m) { const p = sid.selectionStart; sid.type = m ? 'password' : 'text'; try { sid.setSelectionRange(p, p); } catch (e) { } } sid.classList.toggle('masked', m); };
+  sid.addEventListener('input', () => { mask(); $('#lg-err').textContent = ''; $('#lg-card').classList.remove('bad'); });
+  // ครูใช้มือถือ: แตะชื่อโรงเรียนด้านล่าง ๕ ครั้ง ช่องจะเปลี่ยนเป็นแป้นตัวอักษร (พิมพ์ T ได้)
+  let taps = 0, tapT = 0;
+  $('.lgx-foot').onclick = () => { const t = Date.now(); taps = t - tapT < 900 ? taps + 1 : 1; tapT = t; if (taps >= 5) { taps = 0; sid.setAttribute('inputmode', 'text'); sid.removeAttribute('pattern'); sid.value = ''; sid.blur(); setTimeout(() => sid.focus(), 50); toast('แป้นตัวอักษรสำหรับครู'); } };
   sid.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
   $('#btn-login').onclick = doLogin;
   const q = $('#lg-quick'); if (q) q.onclick = () => { sid.value = me.id; doLogin(); };
@@ -2334,7 +2608,7 @@ async function doLogin() {
     if (r && r.reason === 'NOT_FOUND') {
       const tc = await rpcRetry('verifyTeacherCode', [id], 2);
       if (tc && tc.ok) { $('#sid').value = ''; Teacher.enter(id); return; }
-      loginFail(`ไม่พบรหัส <b>${esc(id)}</b> ในทะเบียน ตรวจตัวเลขอีกครั้ง หรือแจ้งครูประจำวิชา`);
+      loginFail(/[^0-9]/.test(id) ? 'รหัสไม่ถูกต้อง ลองอีกครั้ง' : `ไม่พบรหัส <b>${esc(id)}</b> ในทะเบียน ตรวจตัวเลขอีกครั้ง หรือแจ้งครูประจำวิชา`);
       return;
     }
     if (!r || !r.ok) throw new Error(r && (r.msg || r.reason));
@@ -2382,20 +2656,6 @@ function logout() {
   renderLogin(); show('scr-login');
 }
 
-/* ---------- ลูกเล่น: ยศตามดาว · ไฟต่อเนื่องรายวัน · สมุดสะสมผู้พิทักษ์ ---------- */
-const RANKS = [[0, 'สามเณรน้อย'], [30, 'สามเณรขยัน'], [90, 'นักท่องศัพท์'], [180, 'ผู้รู้วิภัตติ'], [300, 'ปราชญ์น้อยแห่งหอไตร'], [450, 'นักปราชญ์บาลี']];
-function rankOf(stars) { let k = 0; RANKS.forEach((r, i) => { if (stars >= r[0]) k = i; }); return { k, name: RANKS[k][1], next: RANKS[k + 1] || null, at: RANKS[k][0] }; }
-const totalStars = () => APP.units.reduce((s, x) => s + (x.status === 'locked' ? 0 : unitStars(x.u)), 0);
-/** วันที่เคยเล่น: จากเวลาบันทึกผลในเซิร์ฟเวอร์ (ทุกเครื่อง) + ที่เล่นในเครื่องนี้ */
-function playDays() {
-  const S = new Set(), add = v => { const d = String(v || '').slice(0, 10); if (/^\d{4}-\d\d-\d\d$/.test(d)) S.add(dayNum(d)); };
-  Object.values(APP.state.u || {}).forEach(us => { Object.values(us.s || {}).forEach(r => add(r && r.at)); (us.att || []).forEach(a => add(a && a.at)); });
-  (store('days:' + APP.sid) || []).forEach(d => S.add(d));
-  return S;
-}
-function streakDays() { const S = playDays(), t = dayNum(APP.today); let d = S.has(t) ? t : t - 1, n = 0; while (S.has(d)) { n++; d--; } return { n, today: S.has(t) }; }
-function markPlayed() { const t = dayNum(APP.today), k = 'days:' + APP.sid, a = (store(k) || []).filter(d => d > t - 90); if (!a.includes(t)) { a.push(t); store(k, a); } }
-const fireSVG = s => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="M12 2c1 4-3 6-3 10a3 3 0 0 0 6 0c0-1.5-.6-2.4-1-3 2.5 1 4 3.6 4 6.2A6 6 0 0 1 12 22a6 6 0 0 1-6-5.8C6 10 12 8 12 2z" fill="#F26B1D"/><path d="M12 13c.6 1.6 2 2.3 2 4a2 2 0 0 1-4 0c0-1.7 1.4-2.4 2-4z" fill="#FFD54A"/></svg>`;
 /* ---------- พุทธสุภาษิตวันนี้: ๑๕ บท เปลี่ยนวันละบท วนครบรอบไม่ซ้ำ (แทนคำศัพท์วันนี้) ---------- */
 const PROVERBS = [
   { p: 'อตฺตา หิ อตฺตโน นาโถ', t: 'ตนแลเป็นที่พึ่งแห่งตน', s: 'ขุ.ธ. ๒๕/๑๖๐' },
@@ -2458,7 +2718,7 @@ const moonSVG = s => `<svg viewBox="0 0 40 40" width="${s}" height="${s}" aria-h
 function openHome() {
   const tod = applyTod();
   const cur = currentUnit(), c = cur && unitOf(cur), nx = cur && nextStepOf(cur);
-  const total = totalStars(), rk = rankOf(total), sk = streakDays();
+  const total = starBal();
   const nU = APP.units.length, climbed = APP.units.filter(x => floorState(x).d2).length, pct = nU ? Math.round(climbed / nU * 100) : 0;
   const pv = todayProverb(), first = String(APP.me.name || '').replace(/^(สามเณร|ด\.ช\.|เด็กชาย|นาย)\s*/, '').split(/\s+/)[0] || '';
   const ring = c ? Math.round(passedSubs(c) * 100 / (2 * NSUB)) : 0;
@@ -2474,14 +2734,11 @@ function openHome() {
       <span class="hm-orb" aria-hidden="true">${tod === 'eve' ? moonSVG(46) : sunSVG(52)}</span>
       <div class="hm-top">
         <div class="hm-hi"><small>${TOD_HI[tod]}</small><b>${first ? esc(first) : 'สามเณร'}</b></div>
-        <span class="star-total" title="ดาวที่เก็บได้">${ui('star', 18)} <b id="star-n">${thn(total)}</b></span>
+        <button class="star-total" id="star-btn" type="button" title="ดาวคงเหลือ แตะเพื่อดูวิธีเก็บดาว">${ui('star', 18)} <b id="star-n">${thn(total)}</b></button>
       </div>
       <div class="hm-chips">
-        <span class="hc rk">${ui('crown', 15)} ${esc(rk.name)}</span>
-        <span class="hc fire ${sk.n ? 'on' : ''} ${sk.today ? 'lit' : ''}">${fireSVG(16)} ${sk.n ? `${thn(sk.n)} วันติด` : 'จุดไฟวันแรก'}</span>
         <button class="hc cert" id="t-certs" type="button">${ui('medal', 15)} เกียรติบัตร ${thn(APP.certs.length)}</button>
       </div>
-      ${rk.next ? `<div class="hm-rk"><span>อีก ${thn(rk.next[0] - total)} ดาว เป็น “${esc(rk.next[1])}”</span><i style="--w:${Math.round((total - rk.at) * 100 / (rk.next[0] - rk.at))}%"></i></div>` : ''}
       ${tk('nen', chr('nen-wave', 140), 'hh-nen')}
     </section>
     <section class="hm-quest ${quest.btn ? 'go' : ''}">
@@ -2512,11 +2769,22 @@ function openHome() {
   countUp($('#star-n'), total);
   const go = $('#q-go'); if (go) go.onclick = () => nx.step === 'test' ? openUnit(cur) : startStep(cur, nx.step);
   $('#t-certs').onclick = () => { SFX.tap(); openCerts(); };
+  $('#star-btn').onclick = () => { SFX.tap(); starInfo(); };
   $$('#scr-home [data-talk]').forEach(el => el.onclick = e => { e.stopPropagation(); talk(el); });
   $$('#map-rows [data-u]').forEach(el => el.onclick = () => { SFX.tap(); openUnit(+el.dataset.u); });
   $$('#map-rows [data-ex]').forEach(el => el.onclick = () => openExam(el.dataset.ex));
   show('scr-home');
   requestAnimationFrame(() => { const n = $('#map-rows .node.cur'); if (n && n.getBoundingClientRect().top > innerHeight) n.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' }); });
+}
+/** อธิบายดาว: เก็บอย่างไร ใช้ทำอะไร */
+function starInfo() {
+  const e = starsEarned(), b = starBal();
+  modal({ title: 'ดาวของฉัน', pic: `<div class="big-stars one"><i class="on">${ui('star', 64)}</i></div>`,
+    html: `<div class="big-score">${thn(b)}<span> ดวง</span></div>
+      <div class="star-how"><p>${ui('check', 16)} เล่นด่านย่อยใน <b>ด่าน ๑ ฝึกฝน</b> หรือ <b>ด่าน ๒ พิชิต</b> ได้เต็ม ไม่ผิดเลยสักข้อ รับ <b>๑ ดาว</b> (ครั้งแรกของแต่ละด่านย่อย)</p>
+      <p>${ui('heart', 16)} ถ้าพลาดเกินกำหนด ใช้ <b>${thn(LIFE_COST)} ดาว</b> ซื้อชีวิตเพิ่ม ๑ ดวง เล่นต่อได้โดยไม่ต้องเริ่มใหม่</p>
+      <p class="muted small">ได้มาทั้งหมด ${thn(e)} ดาว · ใช้ไปแล้ว ${thn(e - b)} ดาว · ใช้ไม่ได้ในด่านวัดผลและการสอบ</p></div>`,
+    buttons: [{ t: 'เข้าใจแล้ว', v: 1 }] });
 }
 /** ชั้นที่ยังไม่เปิด: ไม่แสดงทีละชั้น รวมเป็นกลุ่มเมฆเดียว บอกวันเปิดชั้นถัดไป */
 function fogBlock() {
@@ -2547,7 +2815,7 @@ function mapUnit(x, i, cur) {
   return `<div class="mrow" style="--x:${X}%"><button class="node ${lock ? 'lock' : ''} ${f.d2 ? 'done' : ''} ${isCur ? 'cur' : ''}" data-u="${x.u}" aria-label="ชั้นที่ ${x.u} ${esc(x.title)}">
     <span class="ring" style="--p:${Math.round(passed * 100 / (2 * NSUB))}"></span><span class="disc">${lock ? ui('lock', 22) : thn(x.u)}</span>
     ${isCur ? `<span class="me">${chr('nen-wave', 64)}</span>` : ''}${f.d2 ? `<span class="gd">${guardHTML(x.u, 30)}</span>` : ''}</button>
-    <div class="mlab ${X > 50 ? 'l' : 'r'}"><b>${esc(x.title)}</b>${sub}${!lock && st ? `<small>${ui('star', 11)} ${thn(st)}/${thn(6 * NSUB)}</small>` : ''}</div></div>`;
+    <div class="mlab ${X > 50 ? 'l' : 'r'}"><b>${esc(x.title)}</b>${sub}${!lock && st ? `<small>${ui('star', 11)} ${thn(st)}/${thn(2 * NSUB)}</small>` : ''}</div></div>`;
 }
 function mapExam(set, i) {
   const E = set === 'FIN' ? APP.fin : APP.mid, cf = APP.cfg, done = exState(set), st = E.status, X = MAP_X[i % 4], P = set === 'FIN' ? cf.finPts : cf.midPts;
@@ -2588,7 +2856,7 @@ const STEP_COL = ['#2F7FD1', '#2E9A63', '#8E6BD6', '#E5508F', '#E0962A', '#C2412
 function stepRow(u, k, us, unlocked, isNext) {
   const r = us.s[k], done = r && r.p, code = k === 'rp' ? 'q' : stepGame(u, k), gi = GAME_INFO[code] || {}, i = Math.max(0, S1.concat(S2).indexOf(k)) % NSUB;
   const ic = !unlocked ? ui('lock', 20) : ui(gi.ic || 'book', 22);
-  const right = isNext ? `<span class="go">${ui('play', 14)} เล่น</span>` : isFree(k) ? '' : done ? starsHTML(stepStars(us, k), 15) : r && r.tries ? `<small>เล่นแล้ว ${thn(r.tries)} ครั้ง</small>` : '';
+  const right = isNext ? `<span class="go">${ui('play', 14)} เล่น</span>` : isFree(k) ? '' : done ? (stepStars(us, k) ? `<span class="stars" title="เล่นได้เต็ม ได้ ๑ ดาวแล้ว"><i class="on">${ui('star', 17)}</i></span>` : `<small class="muted">เต็มได้ดาว</small>`) : r && r.tries ? `<small>เล่นแล้ว ${thn(r.tries)} ครั้ง</small>` : '';
   return `<button class="step ${done ? 'done' : ''} ${isNext ? 'now' : ''} ${unlocked ? '' : 'lock'}" style="--c:${STEP_COL[i]}" ${unlocked ? `data-step="${k}"` : 'disabled'}>
     <span class="ic">${ic}${done ? `<i class="ok">${ui('check', 12)}</i>` : ''}</span><span class="sb"><b>${esc(titleOf(u, k))}</b><small>${esc(stepDesc(u, k))}</small></span><span class="sr">${right}</span></button>`;
 }
@@ -2635,7 +2903,7 @@ function openUnit(u) {
       <span class="gd-cap">${f.d2 ? ui('sparkle', 13) : ui('lock', 13)} <span class="pali">${esc(x.guardPali || x.guard || '')}</span></span>
       <div class="u-title"><span class="u-no">ชั้น ${thn(u)}</span><h1>${nwrap(x.title)}</h1></div></section>
     <div class="u-stats">
-      <div><span class="si gold">${ui('star', 18)}</span><b>${thn(st)}<small>/${thn(6 * NSUB)}</small></b><span>ดาว</span></div>
+      <div><span class="si gold">${ui('star', 18)}</span><b>${thn(st)}<small>/${thn(2 * NSUB)}</small></b><span>ดาว</span></div>
       <div><span class="si green">${ui('check', 18)}</span><b>${thn(passed)}<small>/${thn(2 * NSUB)}</small></b><span>ด่านย่อย</span></div>
       <div><span class="si pink">${ui('trophy', 18)}</span><b>${b ? thn(b.pts) : '–'}<small>/${thn(cf.unitPts)}</small></b><span>คะแนน</span></div>
     </div>
@@ -2676,7 +2944,8 @@ function startStep(u, step) {
   if ((S1.includes(step) && swOff(u, 's1')) || (S2.includes(step) && swOff(u, 's2'))) { toast('ครูปิดด่านนี้ไว้ชั่วคราว รอครูเปิดให้นะ'); return; }
   const items = genStep(u, step);
   if (!items.length) { toast('ยังไม่มีเนื้อหาสำหรับด่านนี้ในชีต แจ้งครูได้เลย'); return; }
-  R = { u, step, items, i: 0, c: 0, doneCount: 0, n: countOf(items), missed: [], hit: [], streak: 0, best: 0, locked: false, boss: step === 't5', code: isFree(step) ? 'q' : stepGame(u, step) };
+  R = { u, step, items, i: 0, c: 0, doneCount: 0, n: countOf(items), missed: [], hit: [], streak: 0, best: 0, locked: false, boss: step === 't5', code: isFree(step) ? 'q' : stepGame(u, step),
+    lives: 0, lid: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
   $('#play-title').textContent = `ชั้น ${thn(u)} · ${titleOf(u, step)}`;
   $('#play-exit').onclick = exitStep;
   $('#scr-play').style.setProperty('--gc', themeCol());
@@ -2693,6 +2962,8 @@ async function exitStep() {
     if (!ok) return;
   }
   clearTimeout(R && R.memT); $('#fb').className = '';
+  // ซื้อชีวิตไปแล้วแต่ออกกลางคัน: ยังต้องหักดาวที่เซิร์ฟเวอร์
+  if (R && R.lives && !R.ending) queueSave({ sid: APP.sid, ev: { u: R.u, step: R.step, c: R.c, n: R.n, missed: [], hit: [], abort: 1, life: R.lives, lid: R.lid } });
   const u = R.u, dr = R.step === 'dr'; R = null;
   dr ? openHome() : openUnit(u);
 }
@@ -2703,11 +2974,13 @@ function wrongNow() {
   const g = R.grid ? [...R.grid.bad].filter(b => !R.grid.done.has(b)).length : 0;
   return (R.doneCount - R.c) + m + g;
 }
+/** จำนวนข้อที่ผิดได้ในรอบนี้ = เกณฑ์ของครู + ชีวิตที่ซื้อด้วยดาว */
+const allowWrong = () => maxWrong() + (R && R.lives || 0);
 function topBar() {
-  const free = isFree(R.step), left = maxWrong() - wrongNow(), done = Math.min(R.n, R.doneCount);
+  const free = isFree(R.step), left = allowWrong() - wrongNow(), done = Math.min(R.n, R.doneCount);
   $('#play-bar').style.width = done / R.n * 100 + '%';
   $('#play-sub').textContent = `ข้อ ${thn(Math.min(R.n, R.locked ? done : done + 1))}/${thn(R.n)} · ถูก ${thn(R.c)}`;
-  $('#play-lives').innerHTML = free ? '' : Array.from({ length: maxWrong() }, (_, k) => `<i class="${k < left ? '' : 'off'}" title="พลาดได้อีก ${thn(Math.max(0, left))} ข้อ">${ui('heart', 22)}</i>`).join('');
+  $('#play-lives').innerHTML = free ? '' : Array.from({ length: allowWrong() }, (_, k) => `<i class="${k < left ? '' : 'off'}${k >= maxWrong() ? ' buy' : ''}" title="พลาดได้อีก ${thn(Math.max(0, left))} ข้อ">${ui('heart', 22)}</i>`).join('');
 }
 
 /* ---------- ฉาก: สามเณร (ซ้าย) · คู่หู/บอส (ขวา) บนฉากหลังของหน่วย ---------- */
@@ -2768,12 +3041,13 @@ function renderMem(it) {
 function renderGrid(it) {
   R.grid = { act: 0, done: new Set(), bad: new Set() };
   const bi = (r, j) => it.blanks.findIndex(b => b.r === r && b.j === j);
-  return `<div class="qcard">${qhead('ตารางแจกศัพท์')}<div class="qt">เติมช่องว่างในตารางแจก <span class="pali">${esc(it.word)}</span>${it.th ? ' (' + esc(it.th) + ')' : ''} ให้ครบ</div>${it.sub ? `<div class="sub">${esc(it.sub)}</div>` : ''}
-    <div class="scroll"><table class="grid-t"><tr><th>วิภัตติ</th>${it.heads.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${it.rows.map((r, i) => `<tr><td class="v">${esc(r[0])}</td>${it.heads.map((h, j) => { const k = bi(i, j); return k >= 0 ? `<td><button class="gb ${k === 0 ? 'act' : ''}" data-b="${k}">?</button></td>` : `<td class="pali ${r[j + 1] ? '' : 'dim'}">${esc(r[j + 1] || '–')}</td>`; }).join('')}</tr>`).join('')}</table></div></div>
+  const prompt = it.prompt || `เติมช่องว่างในตารางแจก <span class="pali">${esc(it.word)}</span>${it.th ? ' (' + esc(it.th) + ')' : ''} ให้ครบ`;
+  return `<div class="qcard">${qhead(it.kind || 'ตารางแจกศัพท์')}<div class="qt">${prompt}</div>${it.sub ? `<div class="sub">${esc(it.sub)}</div>` : ''}
+    <div class="scroll"><table class="grid-t ${it.noV ? 'nov' : ''}"><tr>${it.noV ? '' : `<th>${esc(it.h0 || 'วิภัตติ')}</th>`}${it.heads.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${it.rows.map((r, i) => `<tr>${it.noV ? '' : `<td class="v">${esc(r[0])}</td>`}${it.heads.map((h, j) => { const k = bi(i, j); return k >= 0 ? `<td><button class="gb ${k === 0 ? 'act' : ''}" data-b="${k}">?</button></td>` : `<td class="${it.noV && j === 0 ? 'v' : 'pali'} ${r[j + 1] ? '' : 'dim'}">${r[j + 1] ? String(r[j + 1]).split(/\s+/).map(w => `<span class="nw">${esc(w)}</span>`).join(' ') : '–'}</td>`; }).join('')}</tr>`).join('')}</table></div></div>
     <div class="chips">${it.chips.map((c, k) => `<button class="chip pl" data-c="${k}" style="--d:${k * 50}ms">${esc(c)}</button>`).join('')}</div>`;
 }
 function bindGrid(it, host) {
-  const G = R.grid, lab = b => `${it.rows[b.r][0]} ${it.heads[b.j]}`;
+  const G = R.grid, lab = b => b.lab || `${it.rows[b.r][0]} ${it.heads[b.j]}`;
   const setAct = k => { G.act = k; $$('[data-b]', host).forEach(x => x.classList.toggle('act', +x.dataset.b === k)); };
   $$('[data-b]', host).forEach(b => b.onclick = () => { if (!G.done.has(+b.dataset.b)) { setAct(+b.dataset.b); SFX.tap(); } });
   $$('[data-c]', host).forEach(c => c.onclick = () => {
@@ -2787,13 +3061,13 @@ function bindGrid(it, host) {
       const nx = it.blanks.findIndex((_, j) => !G.done.has(j)); setAct(nx);
       if (nx < 0) {
         R.locked = true; const good = !G.bad.size;
-        setTimeout(() => { R.grid = null; feedback(good, `${esc(it.word)}: ` + it.blanks.map(b => `${esc(lab(b))} = <span class="pali">${esc(b.s)}</span>`).join(' · '), good ? '' : 'ท่องตารางแจกทีละแถว จากปฐมาลงไปจนถึงอาลปนะ'); }, 350);
+        setTimeout(() => { R.grid = null; feedback(good, `${esc(it.word)}: ` + it.blanks.map(b => `${esc(lab(b))} = <span class="pali">${esc(b.s)}</span>`).join(' · '), good ? '' : it.hint || 'ท่องตารางแจกทีละแถว จากปฐมาลงไปจนถึงอาลปนะ'); }, 350);
       }
     } else {
       if (!G.bad.has(k)) { G.bad.add(k); if (it.keys[k]) R.missed.push(it.keys[k]); }
       c.classList.add('bad'); cell.classList.add('bad'); SFX.bad(); setTimeout(() => { c.classList.remove('bad'); cell.classList.remove('bad'); }, 420);
       topBar();
-      if (!isFree(R.step) && wrongNow() > maxWrong()) { R.locked = true; return failRestart(`${esc(it.word)} ${esc(lab(bl))} = <span class="pali">${esc(bl.s)}</span>`); }
+      if (!isFree(R.step) && wrongNow() > allowWrong()) { R.locked = true; return failRestart(`${esc(it.word)} ${esc(lab(bl))} = <span class="pali">${esc(bl.s)}</span>`); }
       toast(`ช่อง${lab(bl)} ไม่ใช่ “${txt}”`, 1800);
     }
   });
@@ -2804,7 +3078,45 @@ function renderMatch(it) {
   return `<div class="qcard">${qhead('จับคู่ศัพท์')}<div class="qt">แตะคำบาลี แล้วแตะคำแปลที่คู่กัน</div></div>
     <div class="match"><div class="col">${L.map((x, k) => `<button class="mt pl" data-l="${x.k}" style="--d:${k * 60}ms">${nwrap(x.s)}</button>`).join('')}</div><div class="col">${Rr.map((x, k) => `<button class="mt" data-r="${x.k}" style="--d:${k * 60 + 30}ms">${nwrap(x.s)}</button>`).join('')}</div></div>`;
 }
+/** จุดเทียนเรียงแถว (แปลมคธเป็นไทย): แตะบัตรคำแปล → ลงเทียนเล่มถัดไปที่ว่าง (เทียนติดไฟ) · แตะคำบนเทียนเพื่อเอาออก · ครบทุกเล่มตรวจทันที */
+function renderOrderSent(it) {
+  R.ords = { slots: it.pieces.map(() => -1), all: shuffle(it.pieces.map((p, k) => ({ p, k })).concat(it.extra.map((p, k) => ({ p, k: 100 + k })))) };
+  return `<div class="qcard">${qhead('จุดเทียนเรียงแถว')}<div class="qt">แปลมคธเป็นไทย (โดยพยัญชนะ) เรียงบัตรคำแปลลงเทียนให้ถูกลำดับ</div>
+    <div class="word"><span class="pali">${esc(it.pali)}</span>${sayBtn(it.pali)}</div></div>
+    <div class="candles" id="cnd">${it.pieces.map((_, k) => `<button class="cdl" data-s="${k}" style="--d:${k * 60}ms"><span class="cf"></span><span class="cw"></span><i class="cn">${thn(k + 1)}</i></button>`).join('')}</div>
+    <p class="small muted center cnd-tip">มีบัตรลวง ๒ ใบ · แตะคำบนเทียนเพื่อเอาออก</p>
+    <div class="pieces" id="cpc">${R.ords.all.map((x, k) => `<button class="pc" data-p="${k}" style="--d:${k * 50}ms">${esc(x.p)}</button>`).join('')}</div>`;
+}
+function bindOrderSent(it, host) {
+  const O = R.ords;
+  const draw = () => {
+    $$('[data-s]', host).forEach(b => {
+      const k = +b.dataset.s, v = O.slots[k];
+      b.classList.toggle('lit', v >= 0); $('.cw', b).textContent = v >= 0 ? O.all[v].p : '';
+      b.classList.toggle('next', v < 0 && O.slots.indexOf(-1) === k);
+    });
+    $$('[data-p]', host).forEach(b => b.classList.toggle('used', O.slots.includes(+b.dataset.p)));
+  };
+  $$('[data-s]', host).forEach(b => b.onclick = () => { if (R.locked) return; const k = +b.dataset.s; if (O.slots[k] < 0) return; O.slots[k] = -1; SFX.tap(); draw(); });
+  $$('[data-p]', host).forEach(b => b.onclick = () => {
+    if (R.locked) return; const p = +b.dataset.p; if (O.slots.includes(p)) return;
+    const k = O.slots.indexOf(-1); if (k < 0) return;
+    O.slots[k] = p; SFX.tap(); draw();
+    if (O.slots.indexOf(-1) < 0) {   // ครบทุกเล่ม: ตรวจทันที
+      R.locked = true;
+      const good = O.slots.map(x => O.all[x].p).join(' / ') === it.pieces.join(' / ');
+      setTimeout(() => {
+        $$('[data-s]', host).forEach((c, i) => c.classList.add(O.all[O.slots[i]].p === it.pieces[i] ? 'ok' : 'bad'));
+        if (good) plusOne($('#cnd .cdl:last-child', host));
+        markResult(it, good);
+        feedback(good, `<span class="pali">${esc(it.pali)}</span><br>แปลว่า ${esc(it.pieces.join(' '))}`, good ? '' : 'เริ่มจากประธาน (อ.) แล้วกิริยา แล้วจึงกรรมหรือส่วนขยาย ตามแบบแปลโดยพยัญชนะ');
+      }, 250);
+    }
+  });
+  draw();
+}
 function renderOrder(it) {
+  if (it.sent) return renderOrderSent(it);
   R.ord = { pos: 0, bad: false };
   return `<div class="qcard">${qhead('จุดเทียนเรียงแถว')}<div class="qt">แตะรูปของ <span class="pali">${esc(it.word)}</span> (${esc(it.th)}) ${esc(it.num)} ตามลำดับวิภัตติ</div>${it.base ? '' : `<div class="sub">แจกอย่าง ${esc(it.pat)}</div>`}</div>
     <div class="slots">${it.vibs.map((v, k) => `<div class="slot" id="sl${k}"><span class="flame"></span>${esc(v)}<b></b></div>`).join('')}</div>
@@ -2826,7 +3138,7 @@ function renderAI(it) {
 function plusOne(el) {
   if (!el || REDUCED) return;
   const r = el.getBoundingClientRect(), p = document.createElement('span');
-  p.className = 'plus'; p.innerHTML = ui('star', 18) + '+๑';
+  p.className = 'plus'; p.innerHTML = ui('check', 18) + '+๑';
   p.style.left = r.left + r.width / 2 + 'px'; p.style.top = r.top + 'px';
   $('#fx').appendChild(p); setTimeout(() => p.remove(), 1000);
 }
@@ -2845,7 +3157,8 @@ function renderItem() {
   host.innerHTML = it.t === 'mcq' ? renderMCQ(it) : it.t === 'match' ? renderMatch(it) : it.t === 'order' ? renderOrder(it) : it.t === 'build' ? renderBuild(it) : it.t === 'grid' ? renderGrid(it) : renderAI(it);
   if (it.t === 'mcq') $$('#play-stage [data-k]').forEach(b => b.onclick = () => answerMCQ(it, +b.dataset.k, b));
   if (it.t === 'match') bindMatch(it, host);
-  if (it.t === 'order') $$('#play-stage [data-f]').forEach(b => b.onclick = () => tapOrder(it, +b.dataset.f, b));
+  if (it.t === 'order' && it.sent) bindOrderSent(it, host);
+  else if (it.t === 'order') $$('#play-stage [data-f]').forEach(b => b.onclick = () => tapOrder(it, +b.dataset.f, b));
   if (it.t === 'build') bindBuild(it, host);
   if (it.t === 'grid') bindGrid(it, host);
   if (it.t === 'ai') $$('#ai-opts [data-v]').forEach(b => b.onclick = () => answerAI(it, +b.dataset.v, b));
@@ -2891,7 +3204,7 @@ function bindMatch(it, host) {
       if (!M.bad.has(l)) { M.bad.add(l); R.missed.push(it.pairs[l][2]); }
       b.classList.add('bad'); lb.classList.add('bad'); SFX.bad(); setTimeout(() => { b.classList.remove('bad'); lb.classList.remove('bad'); }, 420);
       topBar();
-      if (!isFree(R.step) && wrongNow() > maxWrong()) return failRestart(`<span class="pali">${esc(it.pairs[l][0])}</span> แปลว่า ${esc(it.pairs[l][1])}`);
+      if (!isFree(R.step) && wrongNow() > allowWrong()) return failRestart(`<span class="pali">${esc(it.pairs[l][0])}</span> แปลว่า ${esc(it.pairs[l][1])}`);
       toast(`${it.pairs[l][0]} ไม่ได้แปลว่า “${it.pairs[r][1]}”`, 1800);
     }
   });
@@ -2950,7 +3263,7 @@ function answerAI(it, v, btn) {
 /* ---------- แผ่นผลตอบ · ผิดเกินกำหนด · จบด่านย่อย ---------- */
 function feedback(good, body, hint) {
   if (R.ending) return;
-  if (!isFree(R.step) && wrongNow() > maxWrong()) return failRestart(body);
+  if (!isFree(R.step) && wrongNow() > allowWrong()) return failRestart(body, () => feedback(good, body, hint));
   const fb = $('#fb'); fb.className = good ? 'on' : 'on bad';
   const praise = R.streak >= 5 ? 'สุดยอด! ถูกรวด ' + thn(R.streak) + ' ข้อ' : R.streak >= 3 ? 'ไฟลุก! ถูกติดกัน ' + thn(R.streak) + ' ข้อ' : pick(PRAISE);
   $('#fb-h').innerHTML = good ? `<span class="fb-ic">${ui('check', 28)}</span><span>${R.boss ? 'ถูก! บอสเจ็บแล้ว' : praise}</span>`
@@ -2992,14 +3305,40 @@ const CHEER = [
   ['ขนฺตี ปรมํ ตโป ตีติกฺขา', 'ความอดทนเป็นตบะอย่างยิ่ง', 'ค่อย ๆ ไป ทุกก้าวคือการเติบโต'],
   ['อปฺปมาโท อมตํ ปทํ', 'ความไม่ประมาทเป็นทางแห่งความไม่ตาย', 'หายใจลึก ๆ ตั้งสติ ครั้งนี้ทำได้แน่']];
 /** ผิดเกินที่กำหนด: เด้งข้อความให้กำลังใจ แล้วเริ่มด่านย่อยเดิมใหม่ (สุ่มโจทย์ใหม่) */
-function failRestart(body) {
-  if (R.ending) return; R.ending = true; R.locked = true;
+/** ซื้อชีวิตได้ไหม: เฉพาะด่านย่อยฝึก (ด่าน ๑/๒) และมีดาวพอ */
+const canBuyLife = () => R && !R.declined && (S1.includes(R.step) || S2.includes(R.step)) && starBal() >= LIFE_COST;
+/** เสนอใช้ ๕๐ ดาวซื้อชีวิต ๑ ดวง — ซื้อแล้วเล่นต่อจากจุดเดิม (cont) · ไม่ซื้อก็เริ่มใหม่ตามปกติ */
+function offerLife(body, cont) {
+  R.offer = true; R.locked = true;
+  const bal = starBal(), me = R;
+  setTimeout(() => {
+    if (R !== me) return;
+    $('#fb').className = '';
+    modal({ cls: 'm-life', title: `ใช้ ${thn(LIFE_COST)} ดาว ซื้อชีวิตเล่นต่อ?`,
+      pic: `<div class="life-pic"><i class="lp-heart">${ui('heart', 70)}</i><i class="lp-star">${ui('star', 34)}</i></div>`,
+      html: `<p class="center">พลาดเกินกำหนดแล้ว ซื้อชีวิตเพิ่ม ๑ ดวง แล้วเล่นต่อจากข้อนี้ได้เลย ไม่ต้องเริ่มใหม่</p>
+        <div class="life-bal">${ui('star', 18)} มีอยู่ <b>${thn(bal)}</b> ดาว <span>→</span> เหลือ <b>${thn(bal - LIFE_COST)}</b> ดาว</div>`,
+      buttons: [{ t: 'ไม่ซื้อ เริ่มใหม่', v: false, cls: 'ghost' }, { t: `ซื้อชีวิต ${thn(LIFE_COST)} ดาว`, v: true }] })
+      .then(v => {
+        if (R !== me) return;
+        R.offer = false;
+        if (v) {
+          R.lives++; APP.state.spent = (APP.state.spent || 0) + LIFE_COST;
+          SFX.pass(); toast(`ได้ชีวิตเพิ่ม ๑ ดวง เหลือ ${thn(starBal())} ดาว สู้ต่อ!`, 2200); topBar();
+          (cont || (() => { R.locked = false; }))();
+        } else { R.declined = true; failRestart(body, cont); }
+      });
+  }, 450);
+}
+function failRestart(body, cont) {
+  if (R.ending || R.offer) return;
+  if (canBuyLife()) return offerLife(body, cont);
+  R.ending = true; R.locked = true;
   const u = R.u, step = R.step, us = uStateOf(u), prev = us.s[step] || {};
   us.s[step] = Object.assign({}, prev, { c: Math.max(prev.c || 0, R.c), n: R.n, p: prev.p ? 1 : 0, tries: (prev.tries || 0) + 1 });
   if (step === 's1' && us.pre === undefined) us.pre = R.c;
   const today = dayNum(APP.today); R.missed.forEach(k => APP.state.lb[k] = [1, today + 1]);
-  queueSave({ sid: APP.sid, ev: { u, step, c: R.c, n: R.n, missed: uniq(R.missed), hit: uniq(R.hit), abort: 1 } });
-  markPlayed();
+  queueSave({ sid: APP.sid, ev: { u, step, c: R.c, n: R.n, missed: uniq(R.missed), hit: uniq(R.hit), abort: 1, life: R.lives, lid: R.lid } });
   const ch = pick(CHEER);
   setTimeout(() => {
     $('#fb').className = '';
@@ -3014,38 +3353,63 @@ function failRestart(body) {
 }
 function finishStep() {
   if (R.ending) return;
-  if (!isFree(R.step) && wrongNow() > maxWrong()) return failRestart('');
+  if (!isFree(R.step) && wrongNow() > allowWrong()) return failRestart('', () => finishStep());
+  if (R.offer) return;
   R.ending = true;
-  const u = R.u, step = R.step, n = R.n, c = R.c, free = isFree(step), pass = free || c >= needOf(n);
-  const us = uStateOf(u), prev = us.s[step] || {}, was1 = stageDoneLocal(us, 1), was2 = stageDoneLocal(us, 2), rk0 = rankOf(totalStars()).k;
+  const u = R.u, step = R.step, n = R.n, c = R.c, free = isFree(step), pass = free || c >= Math.max(1, n - allowWrong());
+  const us = uStateOf(u), prev = us.s[step] || {}, was1 = stageDoneLocal(us, 1), was2 = stageDoneLocal(us, 2);
+  const practice = S1.includes(step) || S2.includes(step), perfect = practice && c >= n, newStar = perfect && !(prev.n && prev.c >= prev.n);
   if (step === 'rp') us.s.rp = { p: 1, after: us.att.length };
   else if (step !== 'dr') us.s[step] = { c: Math.max(prev.c || 0, c), n, p: prev.p || pass ? 1 : 0, tries: (prev.tries || 0) + 1, at: APP.today };
   if (S1.includes(step) || S2.includes(step)) us.v5 = 1;
   if (step === 's1' && us.pre === undefined) us.pre = c;
   if (!was1 && stageDoneLocal(us, 1)) us.d1 = 'local';
   const today = dayNum(APP.today); R.missed.forEach(k => APP.state.lb[k] = [1, today + 1]);
-  queueSave({ sid: APP.sid, ev: { u, step, c, n, missed: uniq(R.missed), hit: uniq(R.hit) } });
-  const s1Now = !was1 && stageDoneLocal(us, 1), s2Now = !was2 && stageDoneLocal(us, 2), nextStep = nextStepOf(u), st = free ? 0 : starsOf(c, n);
+  queueSave({ sid: APP.sid, ev: { u, step, c, n, missed: uniq(R.missed), hit: uniq(R.hit), life: R.lives, lid: R.lid } });
+  const s1Now = !was1 && stageDoneLocal(us, 1), s2Now = !was2 && stageDoneLocal(us, 2), nextStep = nextStepOf(u);
   if (pass) { SFX.pass(); confetti(step === 't5' || s1Now || s2Now ? 120 : 50); }
   const title = step === 'dr' ? 'ทบทวนเสร็จแล้ว' : !pass ? 'ยังไม่ถึงเกณฑ์' : step === 't5' ? 'ชนะ' + bossOf(u).name + 'แล้ว' : s1Now ? 'ผ่านด่าน ๑ ฝึกฝนแล้ว' : s2Now ? 'ผ่านด่าน ๒ พิชิตแล้ว' : 'ผ่านด่าน' + titleOf(u, step);
   let msg = '';
   if (!pass) msg = `<div class="note warn">ผิดได้ไม่เกิน ${thn(maxWrong())} ข้อ เล่นซ้ำได้ไม่จำกัด โจทย์สุ่มใหม่ทุกครั้ง</div>`;
   else if (s1Now) msg = '<div class="note ok">ครบ ๖ ด่านย่อยแล้ว คาบหน้าพบกันที่ด่าน ๒ พิชิต</div>';
   else if (s2Now) msg = '<div class="note ok">เข้าด่านวัดผลเพื่อเก็บคะแนนได้เลย (สอบได้ ๒ ครั้ง นับครั้งที่ได้มากที่สุด)</div>';
-  if (pass && !free && st < 3) msg += '<p class="small muted center">ไม่ผิดเลยสักข้อจะได้ ๓ ดาว เล่นซ้ำเพื่อเก็บดาวได้</p>';
+  if (pass && practice && !perfect && !stepStars(us, step)) msg += '<p class="small muted center">เล่นได้เต็ม ไม่ผิดเลยสักข้อ รับ ๑ ดาว เล่นซ้ำเพื่อเก็บดาวได้</p>';
+  if (R.lives) msg += `<p class="small muted center">${ui('heart', 13)} รอบนี้ใช้ดาวซื้อชีวิต ${thn(R.lives)} ดวง</p>`;
   if (R.best >= 3 && !free) msg += `<p class="center small" style="margin:6px 0 0">${ui('sparkle', 14)} คอมโบสูงสุดรอบนี้ ×${thn(R.best)}</p>`;
   msg += didYouKnow(u);
-  const rk1 = rankOf(totalStars());
-  if (rk1.k > rk0) msg = `<div class="rank-up">${ui('crown', 22)}<div><small>เลื่อนยศแล้ว!</small><b>${esc(rk1.name)}</b></div></div>` + msg;
-  markPlayed();
   const goNext = pass && nextStep && !['test', 'done'].includes(nextStep.step) && !s1Now && step !== 'dr';
   const buttons = step === 'dr' ? [{ t: 'กลับหน้าแรก', v: 'home' }]
     : !pass ? [{ t: 'กลับหน้าชั้น', v: 'hub', cls: 'ghost' }, { t: 'ลองอีกครั้ง', v: 'again' }]
       : goNext ? [{ t: 'หน้าชั้น', v: 'hub', cls: 'ghost' }, { t: 'ด่านต่อไป', v: 'next' }] : [{ t: s2Now ? 'ไปด่านวัดผล' : 'กลับหน้าชั้น', v: 'hub' }];
-  const pic = step === 't5' && pass ? chr(bossOf(u).n, 130) : s1Now ? chr('thepbut', 130) : s2Now ? chr('apsara-go', 130) : chr(pass ? (st === 3 ? 'nen-wave' : 'nen-wai') : 'nen-shy', 130);
-  modal({ title, pic, html: `${free ? '' : `<div class="big-stars">${[0, 1, 2].map(i => `<i class="${i < st ? 'on' : ''}">${ui('star', 44)}</i>`).join('')}</div>`}
-      <div class="big-score">${thn(c)}<span>/${thn(n)}</span></div>${msg}`, buttons })
-    .then(v => { if (v === 'again') startStep(u, step); else if (v === 'next' && nextStep) startStep(u, nextStep.step); else if (v === 'home') openHome(); else openUnit(u); });
+  const pic = step === 't5' && pass ? chr(bossOf(u).n, 130) : s1Now ? chr('thepbut', 130) : s2Now ? chr('apsara-go', 130) : chr(pass ? (perfect ? 'nen-wave' : 'nen-wai') : 'nen-shy', 130);
+  const starBox = newStar ? `<div class="star-get">${ui('star', 46)}<b>+๑ ดาว</b><small>ไม่ผิดเลยสักข้อ · มีดาว ${thn(starBal())} ดวง</small></div>`
+    : perfect ? `<div class="star-get old">${ui('star', 30)}<small>ไม่ผิดเลย (ดาวด่านนี้เก็บไปแล้ว)</small></div>` : '';
+  const after = v => { if (v === 'again') startStep(u, step); else if (v === 'next' && nextStep) startStep(u, nextStep.step); else if (v === 'home') openHome(); else openUnit(u); };
+  modal({ title, pic, html: `${starBox}<div class="big-score">${thn(c)}<span>/${thn(n)}</span></div>${msg}`, buttons })
+    .then(v => s1Now ? s1Card(u).then(() => after(v)) : after(v));
+}
+/** ผ่านด่าน ๑ ฝึกฝนครบ ๖ ด่านย่อย: บัตรให้แคปหน้าจอส่งกลุ่มไลน์บาลี (เฉพาะด่าน ๑) */
+function s1Card(u) {
+  const me = APP.me || {}, x = unitOf(u) || {}, name = String(me.name || '').replace(/^(สามเณร|ส\.ณ\.|ด\.ช\.|เด็กชาย|นาย)\s*/, '');
+  const cls = String(me.cls || '').trim(), room = /^ม/.test(cls) ? cls : 'ม.' + cls;
+  let when = '';
+  try { when = new Date().toLocaleString('th-TH-u-nu-thai', { dateStyle: 'long', timeStyle: 'short' }) + ' น.'; } catch (e) { when = new Date().toLocaleString('th-TH'); }
+  const us = uStateOf(u), s1 = S1.reduce((s, k) => s + stepStars(us, k), 0);
+  SFX.pass(); confetti(90);
+  return modal({ cls: 'm-s1card', title: '',
+    html: `<div class="s1c">
+      <div class="s1c-top">${ui('sparkle', 16)} หอไตรนามศัพท์ · บ21202</div>
+      <div class="s1c-pic">${chr('thepbut', 96)}</div>
+      <h2>เล่นผ่านด่าน ๑ ฝึกฝนแล้ว</h2>
+      <dl>
+        <dt>ชื่อ</dt><dd>สามเณร${esc(name)}</dd>
+        <dt>ห้อง</dt><dd>${esc(room)} · เลขที่ ${thn(me.no || '-')}</dd>
+        <dt>ชั้น</dt><dd>ชั้น ${thn(u)} ${esc(x.title || '')}</dd>
+        <dt>เวลา</dt><dd>${esc(when)}</dd>
+        <dt>ดาว</dt><dd>${ui('star', 15)} ด่าน ๑ ได้ ${thn(s1)}/${thn(NSUB)} ดวง · มีดาว ${thn(starBal())} ดวง</dd>
+      </dl>
+      <p class="s1c-msg">${ui('camera', 18)} แคปหน้าจอส่งความคืบหน้าที่กลุ่มไลน์บาลีให้ด้วยนะ</p></div>`,
+    buttons: [{ t: 'แคปแล้ว ไปต่อ', v: 1 }] });
 }
 
 /* ---- exam.js ---- */
